@@ -2,7 +2,7 @@
  * Temporada navideña — Sothysalud IPS
  * Cinta festiva en la parte superior + mensaje de Navidad / Año Nuevo.
  *
- * - Se muestra solo del 1 de diciembre al 6 de enero (hora de Bogotá).
+ * - Se muestra solo del 30 de noviembre al 6 de enero (hora de Bogotá).
  * - El mensaje aparece una vez al día; el botón del árbol lo vuelve a abrir.
  * - Vista previa en cualquier fecha: agregar ?navidad=1 a la URL (?navidad=0 lo oculta).
  * - Público: <script src="navidad.js" data-publico="equipo"> para el mensaje
@@ -32,7 +32,7 @@
   var forzar = null;
   try { forzar = new URLSearchParams(location.search).get('navidad'); } catch (e) {}
   if (forzar === '0') return;
-  var enTemporada = hoy.m === 12 || (hoy.m === 1 && hoy.d <= 6);
+  var enTemporada = (hoy.m === 11 && hoy.d >= 30) || hoy.m === 12 || (hoy.m === 1 && hoy.d <= 6);
   if (!enTemporada && forzar !== '1') return;
 
   var anioNuevo = (hoy.m === 12 && hoy.d >= 26) || hoy.m === 1;
